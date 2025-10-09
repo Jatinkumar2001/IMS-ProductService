@@ -1,6 +1,11 @@
 package com.inventorymanagement.productservice.dto;
+
+import com.inventorymanagement.productservice.models.Product;
+
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.List;
+import java.util.stream.Collectors;
 
 public class ProductDTO {
 
@@ -21,7 +26,8 @@ public class ProductDTO {
     private String varOcg; // __define-ocg__
 
     // -------- Constructors --------
-    public ProductDTO() {}
+    public ProductDTO() {
+    }
 
     public ProductDTO(Long productId, String name, String description, Long categoryId,
                       BigDecimal price, BigDecimal costPrice, Integer quantityInStock,
@@ -43,42 +49,235 @@ public class ProductDTO {
     }
 
     // -------- Getters & Setters --------
-    public Long getProductId() { return productId; }
-    public void setProductId(Long productId) { this.productId = productId; }
+    public Long getProductId() {
+        return productId;
+    }
 
-    public String getName() { return name; }
-    public void setName(String name) { this.name = name; }
+    public void setProductId(Long productId) {
+        this.productId = productId;
+    }
 
-    public String getDescription() { return description; }
-    public void setDescription(String description) { this.description = description; }
+    public String getName() {
+        return name;
+    }
 
-    public Long getCategoryId() { return categoryId; }
-    public void setCategoryId(Long categoryId) { this.categoryId = categoryId; }
+    public void setName(String name) {
+        this.name = name;
+    }
 
-    public BigDecimal getPrice() { return price; }
-    public void setPrice(BigDecimal price) { this.price = price; }
+    public String getDescription() {
+        return description;
+    }
 
-    public BigDecimal getCostPrice() { return costPrice; }
-    public void setCostPrice(BigDecimal costPrice) { this.costPrice = costPrice; }
+    public void setDescription(String description) {
+        this.description = description;
+    }
 
-    public Integer getQuantityInStock() { return quantityInStock; }
-    public void setQuantityInStock(Integer quantityInStock) { this.quantityInStock = quantityInStock; }
+    public Long getCategoryId() {
+        return categoryId;
+    }
 
-    public Integer getMinThreshold() { return minThreshold; }
-    public void setMinThreshold(Integer minThreshold) { this.minThreshold = minThreshold; }
+    public void setCategoryId(Long categoryId) {
+        this.categoryId = categoryId;
+    }
 
-    public Long getWarehouseId() { return warehouseId; }
-    public void setWarehouseId(Long warehouseId) { this.warehouseId = warehouseId; }
+    public BigDecimal getPrice() {
+        return price;
+    }
 
-    public String getStatus() { return status; }
-    public void setStatus(String status) { this.status = status; }
+    public void setPrice(BigDecimal price) {
+        this.price = price;
+    }
 
-    public LocalDateTime getCreatedAt() { return createdAt; }
-    public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
+    public BigDecimal getCostPrice() {
+        return costPrice;
+    }
 
-    public LocalDateTime getUpdatedAt() { return updatedAt; }
-    public void setUpdatedAt(LocalDateTime updatedAt) { this.updatedAt = updatedAt; }
+    public void setCostPrice(BigDecimal costPrice) {
+        this.costPrice = costPrice;
+    }
 
-    public String getVarOcg() { return varOcg; }
-    public void setVarOcg(String varOcg) { this.varOcg = varOcg; }
+    public Integer getQuantityInStock() {
+        return quantityInStock;
+    }
+
+    public void setQuantityInStock(Integer quantityInStock) {
+        this.quantityInStock = quantityInStock;
+    }
+
+    public Integer getMinThreshold() {
+        return minThreshold;
+    }
+
+    public void setMinThreshold(Integer minThreshold) {
+        this.minThreshold = minThreshold;
+    }
+
+    public Long getWarehouseId() {
+        return warehouseId;
+    }
+
+    public void setWarehouseId(Long warehouseId) {
+        this.warehouseId = warehouseId;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    public LocalDateTime getUpdatedAt() {
+        return updatedAt;
+    }
+
+    public void setUpdatedAt(LocalDateTime updatedAt) {
+        this.updatedAt = updatedAt;
+    }
+
+    public String getVarOcg() {
+        return varOcg;
+    }
+
+    public void setVarOcg(String varOcg) {
+        this.varOcg = varOcg;
+    }
+
+
+    public static Product toEntity(ProductDTO dto) {
+        if (dto == null) {
+            return null;
+        }
+
+        Product entity = new Product();
+
+        // If dto has an ID (for update), set it; for new creation, it stays null
+        entity.setProductId(dto.getProductId());
+
+        entity.setName(dto.getName());
+        entity.setDescription(dto.getDescription());
+
+        entity.setCategoryId(dto.getCategoryId());
+
+        if (dto.getPrice() != null) {
+            entity.setPrice(dto.getPrice());
+        } else {
+            entity.setPrice(BigDecimal.ZERO);
+        }
+
+        if (dto.getCostPrice() != null) {
+            entity.setCostPrice(dto.getCostPrice());
+        } else {
+            entity.setCostPrice(BigDecimal.ZERO);
+        }
+
+        if (dto.getQuantityInStock() != null) {
+            entity.setQuantityInStock(dto.getQuantityInStock());
+        } else {
+            entity.setQuantityInStock(0);
+        }
+
+        if (dto.getMinThreshold() != null) {
+            entity.setMinThreshold(dto.getMinThreshold());
+        } else {
+            // maybe leave as default or a constant
+            entity.setMinThreshold(5);
+        }
+
+        entity.setWarehouseId(dto.getWarehouseId());
+
+        if (dto.getStatus() != null) {
+            entity.setStatus(dto.getStatus());
+        } else {
+            entity.setStatus("ACTIVE");
+        }
+
+        // For createdAt/updatedAt: usually for new entity, you set createdAt now,
+        // for updates you may preserve earlier createdAt and just set updatedAt.
+        if (dto.getCreatedAt() != null) {
+            entity.setCreatedAt(dto.getCreatedAt());
+        } else {
+            entity.setCreatedAt(LocalDateTime.now());
+        }
+        entity.setUpdatedAt(LocalDateTime.now());  // always update updatedAt
+
+        // varOcg is transient so we can copy it if needed (not persisted)
+        entity.setVarOcg(dto.getVarOcg());
+
+        return entity;
+    }
+
+    public static void updateEntityFromDto(ProductDTO dto, Product entity) {
+        // Use this method when you already have a managed entity, and you want to update it
+        if (dto == null || entity == null) {
+            return;
+        }
+
+        // Do not modify ID (productId) here normally, entity is already persisted
+        entity.setName(dto.getName());
+        entity.setDescription(dto.getDescription());
+        entity.setCategoryId(dto.getCategoryId());
+
+        if (dto.getPrice() != null) {
+            entity.setPrice(dto.getPrice());
+        }
+        if (dto.getCostPrice() != null) {
+            entity.setCostPrice(dto.getCostPrice());
+        }
+        if (dto.getQuantityInStock() != null) {
+            entity.setQuantityInStock(dto.getQuantityInStock());
+        }
+        if (dto.getMinThreshold() != null) {
+            entity.setMinThreshold(dto.getMinThreshold());
+        }
+        entity.setWarehouseId(dto.getWarehouseId());
+
+        if (dto.getStatus() != null) {
+            entity.setStatus(dto.getStatus());
+        }
+
+        // retain original createdAt, just update updatedAt
+        entity.setUpdatedAt(LocalDateTime.now());
+
+        entity.setVarOcg(dto.getVarOcg());
+    }
+
+    public static List<ProductDTO> toDTOList(List<Product> list){
+        return list.stream()
+                .map(ProductDTO::toDto)
+                .collect(Collectors.toList());
+    }
+
+
+    public static ProductDTO toDto(Product entity) {
+        if (entity == null) {
+            return null;
+        }
+        ProductDTO dto = new ProductDTO();
+        dto.setProductId(entity.getProductId());
+        dto.setName(entity.getName());
+        dto.setDescription(entity.getDescription());
+        dto.setCategoryId(entity.getCategoryId());
+        dto.setPrice(entity.getPrice());
+        dto.setCostPrice(entity.getCostPrice());
+        dto.setQuantityInStock(entity.getQuantityInStock());
+        dto.setMinThreshold(entity.getMinThreshold());
+        dto.setWarehouseId(entity.getWarehouseId());
+        dto.setStatus(entity.getStatus());
+        dto.setCreatedAt(entity.getCreatedAt());
+        dto.setUpdatedAt(entity.getUpdatedAt());
+        // varOcg is transient — copy if present
+        dto.setVarOcg(entity.getVarOcg());
+        return dto;
+    }
 }
