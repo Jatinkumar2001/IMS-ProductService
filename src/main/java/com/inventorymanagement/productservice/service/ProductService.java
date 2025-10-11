@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class ProductService {
@@ -18,8 +19,20 @@ public class ProductService {
        repository.save(product);
     }
 
+    // fix archive results getting returned
     public List<ProductDTO> getProductList() {
-       List<Product> list =  repository.findAll();
+       List<Product> list = repository.findAll();
        return ProductDTO.toDTOList(list);
+    }
+
+    public void archiveProduct(String id) {
+        Product product = repository.findById(Long.parseLong(id)).get();
+        product.setStatus(ProductDTO.Status.ARCHIVED.name());
+        repository.save(product);
+    }
+
+    public ProductDTO getProductById(String id) {
+        Optional<Product> product = repository.findById(Long.parseLong(id));
+        return product.map(ProductDTO::toDto).orElse(null);
     }
 }

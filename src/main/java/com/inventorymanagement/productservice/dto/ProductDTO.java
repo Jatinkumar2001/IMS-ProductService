@@ -9,6 +9,9 @@ import java.util.stream.Collectors;
 
 public class ProductDTO {
 
+    public static enum Status {
+        ACTIVE,ARCHIVED
+    }
     private Long productId;
     private String name;
     private String description;
@@ -18,7 +21,7 @@ public class ProductDTO {
     private Integer quantityInStock;
     private Integer minThreshold;
     private Long warehouseId;
-    private String status;
+    private Status status;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
@@ -31,7 +34,7 @@ public class ProductDTO {
 
     public ProductDTO(Long productId, String name, String description, Long categoryId,
                       BigDecimal price, BigDecimal costPrice, Integer quantityInStock,
-                      Integer minThreshold, Long warehouseId, String status,
+                      Integer minThreshold, Long warehouseId, Status status,
                       LocalDateTime createdAt, LocalDateTime updatedAt, String varOcg) {
         this.productId = productId;
         this.name = name;
@@ -121,11 +124,11 @@ public class ProductDTO {
         this.warehouseId = warehouseId;
     }
 
-    public String getStatus() {
+    public Status getStatus() {
         return status;
     }
 
-    public void setStatus(String status) {
+    public void setStatus(Status status) {
         this.status = status;
     }
 
@@ -197,7 +200,7 @@ public class ProductDTO {
         entity.setWarehouseId(dto.getWarehouseId());
 
         if (dto.getStatus() != null) {
-            entity.setStatus(dto.getStatus());
+            entity.setStatus(dto.getStatus().name());
         } else {
             entity.setStatus("ACTIVE");
         }
@@ -243,7 +246,7 @@ public class ProductDTO {
         entity.setWarehouseId(dto.getWarehouseId());
 
         if (dto.getStatus() != null) {
-            entity.setStatus(dto.getStatus());
+            entity.setStatus(dto.getStatus().name());
         }
 
         // retain original createdAt, just update updatedAt
@@ -273,7 +276,7 @@ public class ProductDTO {
         dto.setQuantityInStock(entity.getQuantityInStock());
         dto.setMinThreshold(entity.getMinThreshold());
         dto.setWarehouseId(entity.getWarehouseId());
-        dto.setStatus(entity.getStatus());
+        dto.setStatus(Status.valueOf(entity.getStatus()));
         dto.setCreatedAt(entity.getCreatedAt());
         dto.setUpdatedAt(entity.getUpdatedAt());
         // varOcg is transient — copy if present
