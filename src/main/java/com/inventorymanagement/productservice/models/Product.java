@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 @Entity
 @Table(name = "product")
 public class Product {
-
+	 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)  // Auto increment (matches BIGINT)
     @Column(name = "product_id")

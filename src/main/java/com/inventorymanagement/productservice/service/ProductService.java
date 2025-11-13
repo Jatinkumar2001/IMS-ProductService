@@ -35,4 +35,9 @@ public class ProductService {
         Optional<Product> product = repository.findById(Long.parseLong(id));
         return product.map(ProductDTO::toDto).orElse(null);
     }
+
+	public List<ProductDTO> getProductList(List<Long> ids) {
+	       List<Product> list = repository.findAllById(ids);
+	       return ProductDTO.toDTOList(list);
+	}
 }

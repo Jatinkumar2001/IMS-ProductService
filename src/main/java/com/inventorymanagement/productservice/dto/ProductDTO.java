@@ -12,13 +12,14 @@ public class ProductDTO {
     public static enum Status {
         ACTIVE,ARCHIVED
     }
-    private Long productId;
+    private Long id;
     private String name;
     private String description;
     private Long categoryId;
+    private String category;
     private BigDecimal price;
     private BigDecimal costPrice;
-    private Integer quantityInStock;
+    private Integer stock;
     private Integer minThreshold;
     private Long warehouseId;
     private Status status;
@@ -36,13 +37,13 @@ public class ProductDTO {
                       BigDecimal price, BigDecimal costPrice, Integer quantityInStock,
                       Integer minThreshold, Long warehouseId, Status status,
                       LocalDateTime createdAt, LocalDateTime updatedAt, String varOcg) {
-        this.productId = productId;
+        this.id = productId;
         this.name = name;
         this.description = description;
         this.categoryId = categoryId;
         this.price = price;
         this.costPrice = costPrice;
-        this.quantityInStock = quantityInStock;
+        this.stock = quantityInStock;
         this.minThreshold = minThreshold;
         this.warehouseId = warehouseId;
         this.status = status;
@@ -52,12 +53,12 @@ public class ProductDTO {
     }
 
     // -------- Getters & Setters --------
-    public Long getProductId() {
-        return productId;
+    public Long getId() {
+        return id;
     }
 
-    public void setProductId(Long productId) {
-        this.productId = productId;
+    public void setId(Long productId) {
+        this.id = productId;
     }
 
     public String getName() {
@@ -100,12 +101,12 @@ public class ProductDTO {
         this.costPrice = costPrice;
     }
 
-    public Integer getQuantityInStock() {
-        return quantityInStock;
+    public Integer getStock() {
+        return stock;
     }
 
-    public void setQuantityInStock(Integer quantityInStock) {
-        this.quantityInStock = quantityInStock;
+    public void setStock(Integer quantityInStock) {
+        this.stock = quantityInStock;
     }
 
     public Integer getMinThreshold() {
@@ -165,7 +166,7 @@ public class ProductDTO {
         Product entity = new Product();
 
         // If dto has an ID (for update), set it; for new creation, it stays null
-        entity.setProductId(dto.getProductId());
+        entity.setProductId(dto.getCategoryId());
 
         entity.setName(dto.getName());
         entity.setDescription(dto.getDescription());
@@ -184,8 +185,8 @@ public class ProductDTO {
             entity.setCostPrice(BigDecimal.ZERO);
         }
 
-        if (dto.getQuantityInStock() != null) {
-            entity.setQuantityInStock(dto.getQuantityInStock());
+        if (dto.getStock() != null) {
+            entity.setQuantityInStock(dto.getStock());
         } else {
             entity.setQuantityInStock(0);
         }
@@ -237,8 +238,8 @@ public class ProductDTO {
         if (dto.getCostPrice() != null) {
             entity.setCostPrice(dto.getCostPrice());
         }
-        if (dto.getQuantityInStock() != null) {
-            entity.setQuantityInStock(dto.getQuantityInStock());
+        if (dto.getStock() != null) {
+            entity.setQuantityInStock(dto.getStock());
         }
         if (dto.getMinThreshold() != null) {
             entity.setMinThreshold(dto.getMinThreshold());
@@ -267,13 +268,13 @@ public class ProductDTO {
             return null;
         }
         ProductDTO dto = new ProductDTO();
-        dto.setProductId(entity.getProductId());
+        dto.setId(entity.getProductId());
         dto.setName(entity.getName());
         dto.setDescription(entity.getDescription());
         dto.setCategoryId(entity.getCategoryId());
         dto.setPrice(entity.getPrice());
         dto.setCostPrice(entity.getCostPrice());
-        dto.setQuantityInStock(entity.getQuantityInStock());
+        dto.setStock(entity.getQuantityInStock());
         dto.setMinThreshold(entity.getMinThreshold());
         dto.setWarehouseId(entity.getWarehouseId());
         dto.setStatus(Status.valueOf(entity.getStatus()));
@@ -283,4 +284,13 @@ public class ProductDTO {
         dto.setVarOcg(entity.getVarOcg());
         return dto;
     }
+
+	public String getCategory() {
+		return category;
+	}
+
+	public void setCategory(String category) {
+		this.category = category;
+	}
+      
 }
